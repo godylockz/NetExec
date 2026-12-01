@@ -9,7 +9,7 @@ from nxc.config import process_secret
 from nxc.connection import connection, highlight
 from nxc.logger import NXCAdapter
 from paramiko.ssh_exception import (
-    AuthenticationException,
+    AuthenticationException, IncompatiblePeer,
     NoValidConnectionsError,
     SSHException,
 )
@@ -131,6 +131,8 @@ class ssh(connection):
                 self.logger.fail(f"{username}:{process_secret(password)} Key type rejected by server (pubkey algorithm not allowed)")
             else:
                 self.logger.fail(f"{username}:{process_secret(password)}")
+        except IncompatiblePeer as e:
+            self.logger.fail(str(e))
         except SSHException as e:
             if "Invalid key" in str(e):
                 self.logger.fail(f"{username}:{process_secret(password)} Could not decrypt private key, invalid password")
