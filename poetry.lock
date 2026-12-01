@@ -2,24 +2,24 @@
 
 [[package]]
 name = "aardwolf"
-version = "0.2.16"
+version = "0.2.17"
 description = "Asynchronous RDP protocol implementation"
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "aardwolf-0.2.16-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:fbde3046d4cdd3a5596dfcc988965b85527632cee46db2522961893d101fcbc7"},
-    {file = "aardwolf-0.2.16-cp311-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:69bedfad4b68b855a9d0df928c78eb0bbdc642c22f9845778c9df77a8fe9c259"},
-    {file = "aardwolf-0.2.16-cp311-abi3-win_amd64.whl", hash = "sha256:b4d6032110ee238cf11c1f5efa86636462d7dc2e972b8464e949da82df58f3a6"},
-    {file = "aardwolf-0.2.16.tar.gz", hash = "sha256:52cba79817af963108dcd39e82513deec742387f2fab01a9138abe56f94e7ad2"},
+    {file = "aardwolf-0.2.17-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:24387eaa8a730e9317c5141b8e9fa41324e4a8ee2d21267d62af4b933c7195bf"},
+    {file = "aardwolf-0.2.17-cp311-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:8a2fc66cb4c32ff5ede8f9a157e4b7f6f62ca34ca86a2b8443879ac963f34642"},
+    {file = "aardwolf-0.2.17-cp311-abi3-win_amd64.whl", hash = "sha256:4bb4f16f2acc3292a507197a35923a89763f7a173538c46d089e242b8f106910"},
+    {file = "aardwolf-0.2.17.tar.gz", hash = "sha256:42ee9e8d457e11b2bb8dc1400268c39c5898cc7b1fa9c3735a43ee2ee28505e0"},
 ]
 
 [package.dependencies]
 arc4 = ">=0.3.0"
 asn1crypto = "*"
 asn1tools = "*"
-asyauth = ">=0.0.16"
-asysocks = ">=0.2.9"
+asyauth = ">=0.0.25"
+asysocks = ">=0.2.11"
 colorama = "*"
 Pillow = ">=9.0.0"
 pyperclip = ">=1.8.2"
@@ -193,32 +193,32 @@ shell = ["prompt_toolkit"]
 
 [[package]]
 name = "asyauth"
-version = "0.0.23"
+version = "0.0.26"
 description = "Unified authentication library"
 optional = false
 python-versions = ">=3.7"
 groups = ["main"]
 files = [
-    {file = "asyauth-0.0.23-py3-none-any.whl", hash = "sha256:bbca62d10c4b0d2585103791d7451adda325c3d654114253638456fe84d39b0e"},
-    {file = "asyauth-0.0.23.tar.gz", hash = "sha256:36f0384ddb2b625a10333363cafe190d6e9c9ed17fd07b3e2887641a3cc626f0"},
+    {file = "asyauth-0.0.26-py3-none-any.whl", hash = "sha256:53fa89f8235188ec070ea713e5e64f72c0e880b359ffe29abd789c845b9da678"},
+    {file = "asyauth-0.0.26.tar.gz", hash = "sha256:4c0df27e9ba1a69cd59e37551181698ba77f503e4ecd9966b0a508f4c472f4d2"},
 ]
 
 [package.dependencies]
 asn1crypto = ">=1.3.0"
-asysocks = ">=0.2.18"
-minikerberos = ">=0.4.9"
+asysocks = ">=0.2.19"
+minikerberos = ">=0.4.13"
 unicrypto = ">=0.0.12"
 
 [[package]]
 name = "asysocks"
-version = "0.2.18"
+version = "0.2.19"
 description = ""
 optional = false
 python-versions = ">=3.6"
 groups = ["main"]
 files = [
-    {file = "asysocks-0.2.18-py3-none-any.whl", hash = "sha256:a881536456d922a9fde44031aba262bc34ee39a9d14749ded1e8a4820602a37d"},
-    {file = "asysocks-0.2.18.tar.gz", hash = "sha256:cc6196e82c8adc8b3ce2321dddf635500c760316da4b7cca321b532cbb3dfdf5"},
+    {file = "asysocks-0.2.19-py3-none-any.whl", hash = "sha256:be34dd128287371cad5ff6332314034d54d587ba58a0c7dd8be2787138c29d28"},
+    {file = "asysocks-0.2.19.tar.gz", hash = "sha256:c8ffa154ad7ca46aaa06c1f86f347bc20f3b8c696186b08fc4193791212b2bec"},
 ]
 
 [package.dependencies]
@@ -810,6 +810,19 @@ test = ["certifi", "pretend", "pytest (>=6.2.0)", "pytest-benchmark", "pytest-co
 test-randomorder = ["pytest-randomly"]
 
 [[package]]
+name = "decorator"
+version = "5.3.2"
+description = "Decorators for Humans"
+optional = false
+python-versions = ">=3.8"
+groups = ["main"]
+markers = "sys_platform != \"win32\""
+files = [
+    {file = "decorator-5.3.2-py3-none-any.whl", hash = "sha256:d3fb2a434ac31e231d14175ecbda823d83f26b7e45270cd7cd4d0350264b79e2"},
+    {file = "decorator-5.3.2.tar.gz", hash = "sha256:d9883f1b8259e3bfc42565d0bc6fdc760012008552aa449f75efd2d48319b82b"},
+]
+
+[[package]]
 name = "defusedxml"
 version = "0.7.1"
 description = "XML bomb protection for Python stdlib modules"
@@ -996,6 +1009,41 @@ docs = ["Sphinx", "furo"]
 test = ["objgraph", "psutil", "setuptools"]
 
 [[package]]
+name = "gssapi"
+version = "1.12.0"
+description = "Python GSSAPI Wrapper"
+optional = false
+python-versions = ">=3.9"
+groups = ["main"]
+markers = "sys_platform != \"win32\""
+files = [
+    {file = "gssapi-1.12.0-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:28cac97bc3bd0833802ba428a6f0a6e41255f0b21cea9df64553c261879dbf01"},
+    {file = "gssapi-1.12.0-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:7d335e7a89bf95cc1c797b38fc1ea9f0828d97843df63b23cdf806a5199ba9e2"},
+    {file = "gssapi-1.12.0-cp310-cp310-win32.whl", hash = "sha256:9e076c12310b203e02d302ff86586d0b80a9302ec7718713cfe24ead9df0d748"},
+    {file = "gssapi-1.12.0-cp310-cp310-win_amd64.whl", hash = "sha256:2616ba4498e7b735f7ad96567c08efed8f2ac9b48484f9a0671973883a986d77"},
+    {file = "gssapi-1.12.0-cp311-abi3-macosx_10_9_x86_64.whl", hash = "sha256:fbcf4213d72bde6f836dc96511d7410c4c95e0470ccc690bc7f85e402c9ff5ec"},
+    {file = "gssapi-1.12.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:ca29e1d31a6edd78d33ec37d0cf7bfde7e259b376051f742816c08380e23e973"},
+    {file = "gssapi-1.12.0-cp311-abi3-win32.whl", hash = "sha256:06f3363a5d201cf328e4964e491c37b0777636d67ef19549bbb96792b7293dca"},
+    {file = "gssapi-1.12.0-cp311-abi3-win_amd64.whl", hash = "sha256:a953e21f80169bd55fef0d0bf050109ce93d055931558c3b353e8c4e7751f08e"},
+    {file = "gssapi-1.12.0-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:82fa870b03277494d351912d2f48f55bd305fdc28953dd9c5fd3d82f07bf00c9"},
+    {file = "gssapi-1.12.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:ada649cbca078a8c2fb398257c93e66f4807a988d6ad36f8bb12744fb21aaf5a"},
+    {file = "gssapi-1.12.0-cp314-cp314t-win32.whl", hash = "sha256:89d747b301317e9ab2d5776eafa9bb5e1b37a736bf295eb789aeb57752f23fb0"},
+    {file = "gssapi-1.12.0-cp314-cp314t-win_amd64.whl", hash = "sha256:59c601325789d9aa34f14117f534f224031de455174ac01b64b7bbbdff6d2bd0"},
+    {file = "gssapi-1.12.0-cp315-cp315t-macosx_10_15_x86_64.whl", hash = "sha256:9d98f9ad2327ab20d7985d0fd413c02c0cce7459ed226952fd078b29c6a2a40b"},
+    {file = "gssapi-1.12.0-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:6e2bf66d0d02e6cafadc9dc944998a9c2edcd553138b9c68b57236bcc827bd15"},
+    {file = "gssapi-1.12.0-cp315-cp315t-win32.whl", hash = "sha256:8b6c966d70025e044aa1f67d4e333854aa5e426ac2a75f201f627ede6aacf0c9"},
+    {file = "gssapi-1.12.0-cp315-cp315t-win_amd64.whl", hash = "sha256:4f0811ba2df74bb600697d5af5db7e5aecf9361f8081998d7c2cee3f5e59c752"},
+    {file = "gssapi-1.12.0-cp39-cp39-macosx_10_9_x86_64.whl", hash = "sha256:892ac549291a4f96a9600b3a822dc91df6f081592f7171bf134076b3f0d95fd3"},
+    {file = "gssapi-1.12.0-cp39-cp39-macosx_11_0_arm64.whl", hash = "sha256:5a8004c2ef9bd072d682772de8be89fe4b25c80a6ba16cbaf822b6838d10181b"},
+    {file = "gssapi-1.12.0-cp39-cp39-win32.whl", hash = "sha256:3cc29e17d5f0eab27a7e7803b56706c712e3c88c37ec5d64b6a5bb2a49d0f582"},
+    {file = "gssapi-1.12.0-cp39-cp39-win_amd64.whl", hash = "sha256:c909b97f68757a0fd15785bc4e32b958f5433397a03a5d75cbf51a8e788869ed"},
+    {file = "gssapi-1.12.0.tar.gz", hash = "sha256:0b48f17296f869db89221c3bde463fdff35152a4cb99ae4aaa42b0b64333fc6c"},
+]
+
+[package.dependencies]
+decorator = "*"
+
+[[package]]
 name = "h11"
 version = "0.16.0"
 description = "A pure-Python, bring-your-own-I/O implementation of HTTP/1.1"
@@ -1150,6 +1198,28 @@ MarkupSafe = ">=2.0"
 
 [package.extras]
 i18n = ["Babel (>=2.7)"]
+
+[[package]]
+name = "krb5"
+version = "0.10.0"
+description = "Kerberos API bindings for Python"
+optional = false
+python-versions = ">=3.9"
+groups = ["main"]
+markers = "sys_platform != \"win32\""
+files = [
+    {file = "krb5-0.10.0-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:bbb82e345b5977df328080c68e3725840fe1b5a65b814c352913f44c62323b22"},
+    {file = "krb5-0.10.0-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:1db7c0a50d3f8f74ef965c6c94426e5a4acc4e6cfa186086ae0606d120e75bd0"},
+    {file = "krb5-0.10.0-cp311-abi3-macosx_10_9_x86_64.whl", hash = "sha256:07c2de3a4f99ddf53f022e66e66583cd5ec938a8c1690881ee95a3225cd8c7ca"},
+    {file = "krb5-0.10.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:644f4c6080b7940a8006e3f48c762ac1845d2cbf8894e5c428f2ebc11fb7f0c3"},
+    {file = "krb5-0.10.0-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:d6bdedb24a94d2b82084cc196cb6dda1ee67c0ff0882bafdac56d2e7ea7dc454"},
+    {file = "krb5-0.10.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:f09545cfbf7a21f77738efe56428faf96fb9d14f2b7e462dadfe81e71a4ac1bc"},
+    {file = "krb5-0.10.0-cp315-cp315t-macosx_10_15_x86_64.whl", hash = "sha256:08eba9a21daf3e4b06f6262b5798dd67cfdb4ccba155357fb4c23691d7b290d9"},
+    {file = "krb5-0.10.0-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:4ad9a9de0ec606d35c972abfb642659d0754910f313fd7d3e11bafdbf66481b8"},
+    {file = "krb5-0.10.0-cp39-cp39-macosx_10_9_x86_64.whl", hash = "sha256:e1bcee0cf56a12b1d9c498cd5972fadd73733aedf601529fc1d54311b4658043"},
+    {file = "krb5-0.10.0-cp39-cp39-macosx_11_0_arm64.whl", hash = "sha256:db37de673b60aefb9115a196f9ccf6d97d421ec60ac7d8d46db53d5fb7114cef"},
+    {file = "krb5-0.10.0.tar.gz", hash = "sha256:8f4711a0ab11ee43fda567371ef6d9487afdbd4f156ca093e8fb306f4cc685ae"},
+]
 
 [[package]]
 name = "kreuzberg"
@@ -1541,19 +1611,19 @@ files = [
 
 [[package]]
 name = "minikerberos"
-version = "0.4.9"
+version = "0.4.13"
 description = "Kerberos manipulation library in pure Python"
 optional = false
-python-versions = ">=3.6"
+python-versions = ">=3.9"
 groups = ["main"]
 files = [
-    {file = "minikerberos-0.4.9-py3-none-any.whl", hash = "sha256:3c3a422541bc66719bd495f89cb6f9e149fba8f1499b9f550aa88cd9aa532ffa"},
-    {file = "minikerberos-0.4.9.tar.gz", hash = "sha256:095a980a1976adff48c3de1f73d75efe9b39da7214dc7c891a2363240716a9e7"},
+    {file = "minikerberos-0.4.13-py3-none-any.whl", hash = "sha256:05c01e3f43e614c976f5538da7e297809bc45db78ec7d0ebe1df91a40a7aa542"},
+    {file = "minikerberos-0.4.13.tar.gz", hash = "sha256:05b9a6b8a7aaad8c3655dcff4d9f731ea2ef1faeee279c5a39787183a0f3e97f"},
 ]
 
 [package.dependencies]
 asn1crypto = ">=1.5.1"
-asysocks = ">=0.2.18"
+asysocks = ">=0.2.19"
 oscrypto = ">=1.3.0"
 six = "*"
 tqdm = "*"
@@ -2293,7 +2363,10 @@ files = [
 
 [package.dependencies]
 cryptography = ">=3.1"
-pyspnego = ">=0.7.0,<1.0.0"
+pyspnego = [
+    {version = ">=0.7.0,<1.0.0"},
+    {version = "*", extras = ["kerberos"], optional = true, markers = "extra == \"kerberos\""},
+]
 requests = ">=2.27.0"
 
 [package.extras]
@@ -2354,6 +2427,8 @@ files = [
 
 [package.dependencies]
 cryptography = "*"
+gssapi = {version = ">=1.6.0", optional = true, markers = "sys_platform != \"win32\" and extra == \"kerberos\""}
+krb5 = {version = ">=0.3.0", optional = true, markers = "sys_platform != \"win32\" and extra == \"kerberos\""}
 sspilib = {version = ">=0.3.0", markers = "sys_platform == \"win32\""}
 
 [package.extras]
@@ -2876,4 +2951,4 @@ spider = ["kreuzberg"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "54b434bee712fafa94d9d791828d630f1addc46e57f2d741b50a08835d21f8b6"
+content-hash = "9ee2e102447a39fd495a53a222b36607e78cc301e5703fe176b1eb409254e9d2"

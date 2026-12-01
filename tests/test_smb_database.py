@@ -1,6 +1,6 @@
 import os
 import pytest
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import sessionmaker, scoped_session
 
 from nxc.database import delete_workspace, create_workspace
@@ -8,6 +8,7 @@ from nxc.first_run import first_run_setup
 from nxc.loaders.protocolloader import ProtocolLoader
 from nxc.logger import NXCAdapter
 from nxc.paths import WORKSPACE_DIR
+from nxc.protocols.smb.database import database as SMBDatabase
 from sqlalchemy.dialects.sqlite import Insert
 
 
@@ -216,6 +217,27 @@ def test_add_share():
 
 def test_get_shares():
     pass
+
+
+def test_existing_share_database_gains_type_column(tmp_path):
+    engine = create_engine(f"sqlite:///{tmp_path / 'smb.db'}", future=True)
+    try:
+        SMBDatabase.db_schema(engine)
+        with engine.begin() as connection:
+            connection.execute(text("ALTER TABLE shares DROP COLUMN type"))
+            connection.execute(text("INSERT INTO shares (id, hostid, userid, name, remark, read, write) VALUES (1, 1, 1, 'DATA', 'saved share', 1, 0)"))
+
+        db = SMBDatabase(engine)
+        try:
+            assert "type" in {column["name"] for column in inspect(engine).get_columns("shares")}
+            share = db.get_shares()[0]
+            assert share.name == "DATA"
+            assert share.remark == "saved share"
+            assert share.type is None
+        finally:
+            db.shutdown_db()
+    finally:
+        engine.dispose()
 
 
 def test_get_shares_by_access():

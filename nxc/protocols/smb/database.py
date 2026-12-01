@@ -3,11 +3,9 @@ import threading
 import warnings
 from datetime import datetime
 
-from sqlalchemy import Boolean, Column, ForeignKeyConstraint, Integer, PrimaryKeyConstraint, String, UniqueConstraint, func, select, delete, and_, or_
+from sqlalchemy import Boolean, Column, ForeignKeyConstraint, Integer, PrimaryKeyConstraint, String, UniqueConstraint, func, select, delete, and_, or_, inspect, text
 from sqlalchemy.dialects.sqlite import Insert  # used for upsert
-from sqlalchemy.exc import (
-    SAWarning
-)
+from sqlalchemy.exc import SAWarning, OperationalError
 from sqlalchemy.orm import declarative_base
 
 from nxc.database import BaseDB, format_host_query
@@ -34,6 +32,14 @@ class database(BaseDB):
         self.DpapiSecretsTable = None
 
         self._lock = threading.Lock()
+
+        if inspect(db_engine).has_table("shares") and "type" not in {column["name"] for column in inspect(db_engine).get_columns("shares")}:
+            try:
+                with db_engine.begin() as connection:
+                    connection.execute(text("ALTER TABLE shares ADD COLUMN type VARCHAR"))
+            except OperationalError:
+                if "type" not in {column["name"] for column in inspect(db_engine).get_columns("shares")}:
+                    raise
 
         super().__init__(db_engine)
 
@@ -142,6 +148,7 @@ class database(BaseDB):
         remark = Column(String)
         read = Column(Boolean)
         write = Column(Boolean)
+        type = Column(String)
 
         __table_args__ = (
             PrimaryKeyConstraint("id"),
@@ -655,19 +662,19 @@ class database(BaseDB):
         nxc_logger.debug(f"is_share_valid(shareID={share_id}) => {len(results) > 0}")
         return len(results) > 0
 
-    def add_share(self, host_id, user_id, name, remark, read, write):
-        share_data = {
-            "hostid": host_id,
-            "userid": user_id,
-            "name": name,
-            "remark": remark,
-            "read": read,
-            "write": write,
-        }
+    def add_share(self, host_id, user_id, name, remark, read, write, share_type):
         self.db_execute(
-            Insert(self.SharesTable).on_conflict_do_nothing(),  # .returning(self.SharesTable.c.id),
-            share_data,
-        )  # .scalar_one()
+            Insert(self.SharesTable).on_conflict_do_update(index_elements=["hostid", "userid", "name"], set_={"remark": remark, "read": read, "write": write, "type": share_type}),
+            {
+                "hostid": host_id,
+                "userid": user_id,
+                "name": name,
+                "remark": remark,
+                "read": read,
+                "write": write,
+                "type": share_type,
+            },
+        )
 
     def get_shares(self, filter_term=None):
         if self.is_share_valid(filter_term):
