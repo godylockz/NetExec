@@ -6,6 +6,11 @@ Dockerfile
 __pycache__
 .vscode
 .venv
+.git
+.env*
+.pytest_cache
+.ruff_cache
+refs
 .github
 build
 bin

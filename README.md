@@ -44,6 +44,17 @@ pipx ensurepath
 pipx install git+https://github.com/Pennyw0rth/NetExec
 ```
 
+## Docker
+
+Build from this checkout to include the fork's modules and the exact dependencies in `uv.lock`:
+
+```sh
+docker build -t netexec:local .
+docker run --rm netexec:local --help
+```
+
+The image uses `0.0.0+docker` as its package version unless a PEP 440 version is supplied with `--build-arg NETEXEC_VERSION=<version>`.
+
 ## Availability on Unix distributions
 
 [![Packaging status](https://repology.org/badge/vertical-allrepos/netexec.svg)](https://repology.org/project/netexec/versions)
