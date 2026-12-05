@@ -10,20 +10,20 @@ on:
 jobs:
   lint:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     if:
       github.event_name == 'push' || github.event.review.state == 'APPROVED' || github.event_name == 'workflow_dispatch'
 
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
       - name: Install uv
         uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
         with:
           enable-cache: true
-      - name: Set up Python
-        run: uv python install 3.14
-      - name: Install project with dev group
-        run: uv sync --dev
       - name: Run ruff
         run: |
-          uv run ruff --version
-          uv run ruff check . --preview
+          uvx ruff==0.16.3 --version
+          uvx ruff==0.16.3 check . --preview
