@@ -14,6 +14,7 @@ from nxc.config import process_secret, host_info_colors
 SSL_REQUEST = b"\x00\x00\x00\x08\x04\xd2\x16\x2f"
 PROTOCOL_VERSION_3_0 = (3 << 16) | 0
 PROBE_MINOR_VERSION = 9999
+MAX_PROBE_MESSAGE_LENGTH = 65536
 
 
 def read_exact(sock, n):
@@ -107,6 +108,8 @@ class psql(connection):
 
             msg_type = read_exact(s, 1)
             length = struct.unpack("!I", read_exact(s, 4))[0]
+            if not 4 <= length <= MAX_PROBE_MESSAGE_LENGTH:
+                raise OSError("invalid PostgreSQL probe message length")
             body = read_exact(s, length - 4)
 
             if msg_type == b"v":  # NegotiateProtocolVersion
