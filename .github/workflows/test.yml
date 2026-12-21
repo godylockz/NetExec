@@ -2,19 +2,21 @@ name: NetExec Tests
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
   pull_request_review:
     types: [submitted]
 
 jobs:
   build:
     name: Test for Py${{ matrix.python-version }}
-    if: github.event.review.state == 'APPROVED' || github.event_name == 'workflow_dispatch'
+    if: github.event_name != 'pull_request_review' || github.event.review.state == 'APPROVED'
     runs-on: ${{ matrix.os }}
     strategy:
       max-parallel: 5
       matrix:
         os: [ubuntu-latest]
-        python-version: ["3.12", "3.13", "3.14"]
+        python-version: ["3.12", "3.13", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       - name: Install uv
@@ -24,17 +26,23 @@ jobs:
       - name: NetExec set up python ${{ matrix.python-version }} on ${{ matrix.os }}
         run: uv python install ${{ matrix.python-version }}
       - name: Install project
-        run: uv sync --python ${{ matrix.python-version }}
+        run: uv sync --locked --all-extras --group dev --python ${{ matrix.python-version }}
+      - name: Run tests
+        env:
+          NXC_PATH: ${{ runner.temp }}/nxc-test
+        run: uv run --no-sync pytest -q
       - name: Load every protocol and module
+        env:
+          NXC_PATH: ${{ runner.temp }}/nxc-smoke
         run: |
-          uv run netexec winrm 127.0.0.1
-          uv run netexec vnc 127.0.0.1
-          uv run netexec smb 127.0.0.1
-          uv run netexec ldap 127.0.0.1
-          uv run netexec wmi 127.0.0.1
-          uv run netexec rdp 127.0.0.1
-          uv run netexec mssql 127.0.0.1
-          uv run netexec ssh 127.0.0.1
-          uv run netexec ftp 127.0.0.1
-          uv run netexec psql 127.0.0.1
-          uv run netexec smb 127.0.0.1 -L
+          uv run --no-sync netexec winrm 127.0.0.1
+          uv run --no-sync netexec vnc 127.0.0.1
+          uv run --no-sync netexec smb 127.0.0.1
+          uv run --no-sync netexec ldap 127.0.0.1
+          uv run --no-sync netexec wmi 127.0.0.1
+          uv run --no-sync netexec rdp 127.0.0.1
+          uv run --no-sync netexec mssql 127.0.0.1
+          uv run --no-sync netexec ssh 127.0.0.1
+          uv run --no-sync netexec ftp 127.0.0.1
+          uv run --no-sync netexec psql 127.0.0.1
+          uv run --no-sync netexec smb 127.0.0.1 -L
