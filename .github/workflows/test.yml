@@ -25,6 +25,10 @@ jobs:
           enable-cache: true
       - name: NetExec set up python ${{ matrix.python-version }} on ${{ matrix.os }}
         run: uv python install ${{ matrix.python-version }}
+      - name: Install Kerberos build headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libkrb5-dev
       - name: Install project
         run: uv sync --locked --all-extras --group dev --python ${{ matrix.python-version }}
       - name: Run tests

@@ -178,12 +178,12 @@ class NXCModule:
                             self.context.log.exception(f"Error downloading private key: {e}")
                         continue
                     file.write(buf.getvalue())
-                self.context.log.success(f"Private key found for user \"{session['user']}\", saved to {highlight(download_path)}")
+                self.context.log.success(f'Private key found for user "{session["user"]}", saved to {highlight(download_path)}')
                 self.context.log.highlight(f"Sessionname: {session['session_name']}")
                 self.context.log.highlight(f"Host: {session['hostname']}:{session['port']}")
                 self.context.log.highlight(f"Protocol: {session['protocol']}")
             if session["proxy_password"]:
-                self.context.log.success(f"Found proxy credentials for user \"{session['user']}\"")
+                self.context.log.success(f'Found proxy credentials for user "{session["user"]}"')
                 self.context.log.highlight(f"Sessionname: {session['session_name']}")
                 self.context.log.highlight(f"Host: {session['hostname']}:{session['port']}")
                 self.context.log.highlight(f"Protocol: {session['protocol']}")
